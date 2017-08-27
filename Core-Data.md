@@ -68,7 +68,7 @@ If your classes do not conform to `QSPrimaryKey` SyncKit will use your objects' 
 - Objects A and A', created separately in different devices, should be considered the "same" object: You will likely have an identifier provided by yourself in this case and want object A to match A' when synchronizing your data.
 - Your Core Data model might change in the future: any resulting migration, even if it's a lightweight migration, might cause your object IDs to change, thus rendering all SyncKit tracking data invalid.
 
-If you were using SyncKit before version 0.3.0 and you would like to adopt primary keys, check the migration guide.
+If you were using SyncKit before version 0.3.0 and you would like to adopt primary keys, check the [migration guide](https://github.com/mentrena/SyncKit/wiki/Core-Data-migrations).
 
 ## Limitations
 
