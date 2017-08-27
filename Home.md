@@ -54,3 +54,31 @@ Run `carthage update` to create the framework, then import it into your project.
 
 Your application must have the right entitlements to use iCloud and CloudKit, and it must link against the CloudKit framework.
 Your app is also responsible for handling the cases where a user has not signed into an iCloud account or the current iCloud account changes.
+
+## Example
+
+To run the example project, clone the repo, and run `pod install` from the Example directory first.
+Because the sample project uses CloudKit you will need to use your Apple Developer account to create an app identifier and iCloud container. Then enable CloudKit for the app by going to your target Capabilities page and make sure the right container is accessible by the app.
+In QSAppDelegate replace the sample container name with yours:
+
+```objc
+
+- (QSCloudKitSynchronizer *)synchronizer
+{
+    if (!_synchronizer) {
+        _synchronizer = [QSCloudKitSynchronizer cloudKitSynchronizerWithContainerName:@"your-container-identifier" managedObjectContext:self.managedObjectContext changeManagerDelegate:self];
+    }
+    return _synchronizer;
+}
+
+```
+
+You should then be able to run the sample app. 
+
+## Author
+
+Manuel Entrena, manuel@mentrena.com
+
+## License
+
+SyncKit is available under the MIT license. See the LICENSE file for more info.
