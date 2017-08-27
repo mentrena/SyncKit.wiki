@@ -1,5 +1,7 @@
 # Realm
 
+At the moment only Realm for Objective C is supported.
+
 ## Requirements
 
 Your model classes must have a primary key.
