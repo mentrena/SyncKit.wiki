@@ -5,7 +5,7 @@ If you were using SyncKit before 0.3.0 and you want to adopt the `QSPrimaryKey` 
 ## Existing primary key
 
 If your objects already had a populated primary key: Make them implement `QSPrimaryKey` and call `updateTrackingForObjectsWithPrimaryKey` on the change manager to make it update its object tracking data so it uses the primary key.
-1. Add the `+ (nonnull NSString *)primaryKey` to your classes
+1. Add the `+ (nonnull NSString *)primaryKey` to your classes.
 2. Update tracking data:
 ```objc
 ...
@@ -13,7 +13,7 @@ If your objects already had a populated primary key: Make them implement `QSPrim
     [self.synchronizer.changeManager updateTrackingForObjectsWithPrimaryKey];
 ...
 ```
-3. Now you can use SyncKit
+3. Now you can use SyncKit.
 
 ## Adding primary key field in your model
 
@@ -23,7 +23,7 @@ If you need to change your model to add a primary key then this will require a m
 2. Create a Core Data mapping model and add entity mappings for you entities.
 3. In your mapping model, specify `QSEntityIdentifierUpdateMigrationPolicy` as the Custom Policy. This policy will assign a primary key value to each object being migrated.
 4. When you create your Core Data stack, check if you need to perform a migration. 
-Sample:
+Sample code:
 ```objc
 - (MigrationNeededEnum)isMigrationNecessaryForStore:(NSString *)storePath
 {
@@ -51,7 +51,7 @@ Sample:
     return MigrationOptionCustomMigration;
 }
 ```
-5. Perform migration. Sample:
+5. Perform migration. Sample code:
 ```objc
 - (void)performBackgroundManagedMigrationForStore:(NSString *)sourceStore
 {
@@ -176,7 +176,8 @@ A less optimal, though easier option would be discarding all your existing data 
 [self.synchronizer eraseLocal];
 ```
 or, alternatively, delete everything in `[QSCloudKitSynchronizer storePath]`
-2. Delete your database.
-3. Create a new Core Data stack
-4. Create new QSCloudKitSynchronizer
+
+2. Delete your store file.
+3. Create a new Core Data stack.
+4. Create a new QSCloudKitSynchronizer.
 5. Sync. This will download all the data in iCloud to the new, empty store, so at the end of this the local stack will be a copy of the data on iCloud.
