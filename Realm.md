@@ -1,4 +1,4 @@
-# Realm
+# SyncKit for Realm
 
 At the moment only Realm for Objective C is supported.
 
