@@ -60,7 +60,7 @@ You might want to add some extra logic if you don't always want to persist Cloud
 
 ## Identifying objects
 
-Although optional, it is strongly recommended that your CoreData objects conform to `QSPrimaryKey` and implement its `+ (nonnull NSString *)primaryKey` method to return the name of a stored property that should be used as primary key.
+Although optional, **it is strongly recommended that your CoreData objects conform to `QSPrimaryKey`** and implement its `+ (nonnull NSString *)primaryKey` method to return the name of a stored property that should be used as primary key.
 Primary keys should have a unique value for each object of the same class, and this value should not change in the lifetime of the object.
 
 If your classes do not conform to `QSPrimaryKey` SyncKit will use your objects' `NSManagedObjectID` to track changes in CoreData. However this has two important limitations:
