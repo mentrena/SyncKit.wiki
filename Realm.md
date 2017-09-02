@@ -1,13 +1,12 @@
 # SyncKit for Realm
 
-At the moment only Realm for Objective C is supported.
-
 ## Requirements
 
 Your model classes must have a primary key.
 
 ## How to use
 
+Objective-C:
 ```objc
 
 #import <SyncKit/QSCloudKitSynchronizer+Realm.h>
@@ -26,9 +25,25 @@ self.synchronizer = [QSCloudKitSynchronizer cloudKitSynchronizerWithContainerNam
 }];
 ```
 
+Swift:
+```swift
+@import SyncKit
+
+...
+
+synchronizer = QSCloudKitSynchronizer.cloudKitSynchronizer(containerName: "your-container-name", configuration: realm.configuration)
+
+...
+
+// Synchronise
+synchronizer.synchronize { [weak self] (error) in
+            ...
+}
+```
+
 ## Limitations
 
-CloudKit doesn't support ordered relations or many-to-many relationships, so SyncKit will ignore your RLMArray properties. It is recommended to model your many-to-one relationships using RLMLinkingObjects and Object properties:
+CloudKit doesn't support ordered relations or many-to-many relationships, so SyncKit will ignore your RLMArray/Array properties. It is recommended to model your many-to-one relationships using RLMLinkingObjects/LinkingObjects and Object properties:
 
 ```objc
 @interface QSCompany : RLMObject
