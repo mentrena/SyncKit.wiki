@@ -41,6 +41,14 @@ synchronizer.synchronize { [weak self] (error) in
 }
 ```
 
+SyncKit uses its own Realm model to keep track of changes in your model. Depending on how you integrate SyncKit with your project you might want to specify the classes that your Realm manages to avoid it from picking up SyncKit internal classes:
+
+```objc
+RLMRealmConfiguration *config = [RLMRealmConfiguration defaultConfiguration];
+config.objectClasses = @[MyClass.class, MyOtherClass.class];
+RLMRealm *realm = [RLMRealm realmWithConfiguration:config error:nil];
+```
+
 ## Limitations
 
 CloudKit doesn't support ordered relations or many-to-many relationships, so SyncKit will ignore your RLMArray/Array properties. It is recommended to model your many-to-one relationships using RLMLinkingObjects/LinkingObjects and Object properties:
