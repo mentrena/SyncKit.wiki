@@ -13,7 +13,7 @@ Objective-C:
 
 ...
 
-self.synchronizer = [QSCloudKitSynchronizer cloudKitSynchronizerWithContainerName:@"your-container-name" realmConfiguration:self.realm.configuration];
+self.synchronizer = [QSCloudKitSynchronizer cloudKitPrivateSynchronizerWithContainerName:@"your-container-name" realmConfiguration:self.configuration];
 
 ...
 
@@ -31,12 +31,12 @@ Swift:
 
 ...
 
-synchronizer = QSCloudKitSynchronizer.cloudKitSynchronizer(containerName: "your-container-name", configuration: realm.configuration)
+synchronizer = QSCloudKitSynchronizer.cloudKitPrivateSynchronizer(containerName: "your-container-name", configuration: self.realmConfiguration)
 
 ...
 
 // Synchronise
-synchronizer.synchronize { [weak self] (error) in
+synchronizer.synchronize { error in
             ...
 }
 ```

@@ -2,3 +2,5 @@
 2. [Core Data](https://github.com/mentrena/SyncKit/wiki/Core-Data)
     1. [Migrations](https://github.com/mentrena/SyncKit/wiki/Core-Data-migrations)
 3. [Realm](https://github.com/mentrena/SyncKit/wiki/Realm)
+4. [Sharing](https://github.com/mentrena/SyncKit/wiki/Sharing)
+5. [Architecture](https://github.com/mentrena/SyncKit/wiki/Architecture)

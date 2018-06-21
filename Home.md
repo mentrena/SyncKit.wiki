@@ -1,6 +1,6 @@
 # SyncKit
 
-SyncKit is a library for iOS and OS X that automates the process of synchronizing Core Data or Realm (ObjC) models using CloudKit.
+SyncKit is a library for iOS and OS X that automates the process of synchronizing Core Data or Realm models using CloudKit.
 
 SyncKit uses introspection to work with any model. It sits next to your Core Data or Realm stack, making it easy to opt in or out of synchronization without imposing any requirements on your model.
 
@@ -19,12 +19,17 @@ source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 
 target 'CoreDataTargetName' do
-pod 'SyncKit/CoreData', '~> 0.4'
+pod 'SyncKit/CoreData', '~> 0.6'
 end
 
 target 'RealmTargetName' do
-pod 'SyncKit/Realm', '~> 0.4'
+pod 'SyncKit/Realm', '~> 0.6'
 end
+
+target 'RealmSwiftTargetName' do
+pod 'SyncKit/RealmSwift', '~> 0.6'
+end
+
 ```
 
 Then install using:
@@ -44,7 +49,7 @@ $ brew install carthage
 Add SyncKit to your `Cartfile`:
 
 ```
-github "mentrena/SyncKit" ~> 0.4
+github "mentrena/SyncKit" ~> 0.6
 ```
 
 Run `carthage update` to create the framework, then import it into your project.
@@ -54,6 +59,8 @@ Run `carthage update` to create the framework, then import it into your project.
 
 Your application must have the right entitlements to use iCloud and CloudKit, and it must link against the CloudKit framework.
 Your app is also responsible for handling the cases where a user has not signed into an iCloud account or the current iCloud account changes.
+SyncKit 0.6.0 requires iOS 10+ or MacOS 10.12+.
+Previous versions support iOS 8.0+ and MacOS 10.10+.
 
 ## Example
 
