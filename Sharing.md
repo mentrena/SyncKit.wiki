@@ -35,6 +35,19 @@ class Address: Object, QSParentKey {
 
 This way, when SyncKit synchronizes your objects it will set the `parent` property correctly, so that when you share a `Company` object with another user the share will include that company's employees and employee addresses.
 
+## Updating existing records
+
+If you specify the `parentKey` as mentioned above SyncKit will configure correctly the record hierarchy for _new_ records being uploaded, but you might want to update existing records before using sharing functions –if you were using an older version of SyncKit and want to share an object that had been synchronized already, for example. It is possible to do so by doing:
+
+```swift
+
+synchronizer.reuploadRecordsForChildrenOf(root: yourRootObject) { error in
+    if error == nil {
+        // All records for the root object and its children updated with correct `parent` values
+    }
+}
+```
+
 ## Sharing objects
 
 You can prepare a `CKShare` like this:
