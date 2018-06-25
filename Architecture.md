@@ -1,6 +1,6 @@
 # Architecture
 
-(https://github.com/mentrena/SyncKit/wiki/diagram.png)
+![SyncKit](https://github.com/mentrena/SyncKit/wiki/diagram.png)
 
 A `QSCloudKitSynchronizer` is configured with an identifier, a CloudKit container and a database (private or shared). It also may have a number of model adapter, each of those for a specific record zone.
 
