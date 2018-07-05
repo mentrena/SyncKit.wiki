@@ -16,18 +16,20 @@ And add SyncKit to your `Podfile`. Use the corresponding subspec based on what t
 
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '8.0'
+platform :ios, '10.0'
+
+use_frameworks!
 
 target 'CoreDataTargetName' do
-pod 'SyncKit/CoreData', '~> 0.6'
+pod 'SyncKit/CoreData', '~> 0.6.1'
 end
 
 target 'RealmTargetName' do
-pod 'SyncKit/Realm', '~> 0.6'
+pod 'SyncKit/Realm', '~> 0.6.1'
 end
 
 target 'RealmSwiftTargetName' do
-pod 'SyncKit/RealmSwift', '~> 0.6'
+pod 'SyncKit/RealmSwift', '~> 0.6.1'
 end
 
 ```
@@ -49,7 +51,7 @@ $ brew install carthage
 Add SyncKit to your `Cartfile`:
 
 ```
-github "mentrena/SyncKit" ~> 0.6
+github "mentrena/SyncKit" ~> 0.6.1
 ```
 
 Run `carthage update` to create the framework, then import it into your project.
