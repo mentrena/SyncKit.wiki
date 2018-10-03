@@ -21,15 +21,15 @@ platform :ios, '10.0'
 use_frameworks!
 
 target 'CoreDataTargetName' do
-pod 'SyncKit/CoreData', '~> 0.6.3'
+pod 'SyncKit/CoreData', '~> 0.6.4'
 end
 
 target 'RealmTargetName' do
-pod 'SyncKit/Realm', '~> 0.6.3'
+pod 'SyncKit/Realm', '~> 0.6.4'
 end
 
 target 'RealmSwiftTargetName' do
-pod 'SyncKit/RealmSwift', '~> 0.6.3'
+pod 'SyncKit/RealmSwift', '~> 0.6.4'
 end
 
 ```
@@ -51,7 +51,7 @@ $ brew install carthage
 Add SyncKit to your `Cartfile`:
 
 ```
-github "mentrena/SyncKit" ~> 0.6.3
+github "mentrena/SyncKit" ~> 0.6.4
 ```
 
 Run `carthage update` to create the framework, then import it into your project.
@@ -65,6 +65,8 @@ SyncKit 0.6.0 requires iOS 10+ or MacOS 10.12+.
 Previous versions support iOS 8.0+ and MacOS 10.10+.
 
 ## Example
+
+There are example projects for Core Data, Realm and RealmSwift.
 
 To run the example project, clone the repo, and run `pod install` from the Example directory first.
 Because the sample project uses CloudKit you will need to use your Apple Developer account to create an app identifier and iCloud container. Then enable CloudKit for the app by going to your target Capabilities page and make sure the right container is accessible by the app.
@@ -83,6 +85,12 @@ In QSAppDelegate replace the sample container name with yours:
 ```
 
 You should then be able to run the sample app. 
+
+## Other resources
+
+Here's a [Swift version](https://github.com/lejeko/synckit) of the Core Data example project, courtesy of LeJeko.
+
+There is also a [video tutorial](https://www.youtube.com/watch?v=rmpDCqZRjI0) courtesy of [http://www.spotlessicode.com](http://www.spotlessicode.com).
 
 ## Author
 
