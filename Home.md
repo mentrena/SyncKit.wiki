@@ -21,15 +21,15 @@ platform :ios, '10.0'
 use_frameworks!
 
 target 'CoreDataTargetName' do
-pod 'SyncKit/CoreData', '~> 0.6.4'
+pod 'SyncKit/CoreData', '~> 0.6.7'
 end
 
 target 'RealmTargetName' do
-pod 'SyncKit/Realm', '~> 0.6.4'
+pod 'SyncKit/Realm', '~> 0.6.7'
 end
 
 target 'RealmSwiftTargetName' do
-pod 'SyncKit/RealmSwift', '~> 0.6.4'
+pod 'SyncKit/RealmSwift', '~> 0.6.7'
 end
 
 ```
@@ -51,7 +51,7 @@ $ brew install carthage
 Add SyncKit to your `Cartfile`:
 
 ```
-github "mentrena/SyncKit" ~> 0.6.4
+github "mentrena/SyncKit" ~> 0.6.7
 ```
 
 Run `carthage update` to create the framework, then import it into your project.
