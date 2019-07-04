@@ -6,7 +6,7 @@ Your application must support sharing, make sure your Info.plist file has CKShar
 
 ## Configuring records for sharing
 
-Your model classes can conform to `QSParentKey` and implement its `static func parentKey() -> String` to return the name of the property pointing at the parent object. For example:
+Your model classes can conform to `ParentKey` and implement its `static func parentKey() -> String` to return the name of the property pointing at the parent object. For example:
 
 ```swift
 class Company: Object {
@@ -14,7 +14,7 @@ class Company: Object {
 	let employees = LinkingObjects(fromType: Employee.self, property: "company")
 }
 
-class Employee: Object, QSParentKey {
+class Employee: Object, ParentKey {
 	@objc dynamic var company: Company?
 	let addresses = LinkingObjects(fromType: Address.self, property: "employee")
 	
@@ -23,7 +23,7 @@ class Employee: Object, QSParentKey {
 	}
 }
 
-class Address: Object, QSParentKey {
+class Address: Object, ParentKey {
 	@objc dynamic var employee: Employee?
 	
 	static func parentKey() -> String {
@@ -116,7 +116,7 @@ func application(_ application: UIApplication, userDidAcceptCloudKitShareWith cl
 At that point the share has been accepted and records can be downloaded from the container's shared database. You can use a synchronizer to do this:
 
 ```swift
-var sharedSynchronizer: QSCloudKitSynchronizer! = QSCloudKitSynchronizer.cloudKitSharedSynchronizer(containerName: "your-container-name", configuration: self.realmConfiguration)
+var sharedSynchronizer: CloudKitSynchronizer! = CloudKitSynchronizer.sharedSynchronizer(containerName: "your-container-name", configuration: self.realmConfiguration)
 
 ...
 
@@ -125,43 +125,32 @@ sharedSynchronizer.synchronize { error in
 }
 ```
 
-When user A accepts a share from user B a new record zone is created in user A's shared database for user B's records. As a result, multiple record zones could be created in the shared database. Each time a `QSCloudKitSynchronizer` encounters a new record zone it will ask its `QSCloudKitSynchronizerAdapterProvider` for a `QSModelAdapter` to handle changes in that record zone. The default provider will create a new Core Data stack or Realm for the record zone, as well as a model adapter.
+When user A accepts a share from user B a new record zone is created in user A's shared database for user B's records. As a result, multiple record zones could be created in the shared database. Each time a `CloudKitSynchronizer` encounters a new record zone it will ask its `CloudKitSynchronizerAdapterProvider` for a `ModelAdapter` to handle changes in that record zone. The default provider will create a new Core Data stack or Realm for the record zone, as well as a model adapter.
 Therefore, one option to access this shared data would be to access each data stack through the synchronizer's adapters (see [Architecture](https://github.com/mentrena/SyncKit/wiki/Architecture))
 
-To make this easier, you can configure a results controller that will surface data obtained from the shared database and will update the results when data gets synchronized. In the case of Core Data, there's `QSCoreDataMultiFetchedResultsController` to provide an array of `NSFetchedResultsController`, and in the case of Realm there's `MultiRealmResultsController` to provide an array of `Results<T>` (RealmSwift) or `RLMResults` (Realm)
+To make this easier, you can configure a results controller that will surface data obtained from the shared database and will update the results when data gets synchronized. In the case of Core Data, there's `CoreDataMultiFetchedResultsController` to provide an array of `NSFetchedResultsController`, and in the case of Realm there's `MultiRealmResultsController` to provide an array of `Results<T>` (RealmSwift) or `RLMResults` (Realm)
 
-```objc
+```swift
 // Core Data
-NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] initWithEntityName:@"QSCompany"];
-fetchRequest.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"name" ascending:YES]];
-        
-self.controller = [self.synchronizer multiFetchedResultsControllerWithFetchRequest:fetchRequest];
-self.controller.delegate = self;
+let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "QSCompany")
+fetchRequest.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
+let fetchedResultsController = synchronizer.multiFetchedResultsController(fetchRequest: fetchRequest)
+fetchedResultsController.delegate = self
 
 ...
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    
-    return self.controller.fetchedResultsControllers.count;
+// Delegate
+func multiFetchedResultsControllerDidChangeControllers(_ controller: CoreDataMultiFetchedResultsController) {
+	// reload data
 }
-
-- (NSInteger)tableView:(UITableView *)table numberOfRowsInSection:(NSInteger)section {
     
-    return self.controller.fetchedResultsControllers[section].fetchedObjects.count;
+func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
+	// reload data
 }
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    QSCompanyTableViewCell *cell = (QSCompanyTableViewCell *)[tableView dequeueReusableCellWithIdentifier:@"cell"];
-	QSCompany *company = self.controller.fetchedResultsControllers[indexPath.section].fetchedObjects[indexPath.row];
-    [self configureCell:cell withCompany:company];
-    
-    return cell;
-}
-
 ```
 
 ```swift
+// Realm
 resultsController = synchronizer.multiRealmResultsController()
 resultsController.didChangeRealms = { [weak self] controller in
     self?.tableView.reloadData()

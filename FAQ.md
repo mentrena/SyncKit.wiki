@@ -2,11 +2,11 @@
 
 - How do I get the library to synchronize automatically when my model gets saved?
 
-You could call `synchronizer.synchronize()` right after you save your model. Alternatively, there is a `QSModelAdapterHasChangesNotification` notification being posted when model changes are detected, so you could listen for that and trigger synchronization in response.
+You could call `synchronizer.synchronize()` right after you save your model. Alternatively, there is a `ModelAdapterHasChangesNotification` notification being posted when model changes are detected, so you could listen for that and trigger synchronization in response.
 
-- How do I synchronize on device A when changes happen on device B?
+- How do I detect when changes happen on another device?
 
-SyncKit can create a `CKSubscription` for a given record zone so that device A will receive a push notification when there are new changes in the record zone.
+SyncKit can create a `CKSubscription` for a given record zone so your device will receive a push notification whenever there are new changes in that record zone.
 
 ```swift
 
